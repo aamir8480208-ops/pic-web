@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School of Allied Health Sciences - Punjab Institute of Cardiology</title>
+    <meta name="description" content="Excellence in Healthcare Education, Innovation in Clinical Practice, and Commitment to Professional Integrity.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f5fa',
+                            100: '#e1ebf4',
+                            500: '#3b82f6',
+                            800: '#1e3a8a',
+                            900: '#003366', // Professional Deep Blue
+                            DEFAULT: '#003366'
+                        },
+                        accent: {
+                            DEFAULT: '#800000', // Maroon Accent
+                            hover: '#9b111e'
+                        },
+                        surface: '#ffffff',
+                        background: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .timeline-dotted::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 1.5rem;
+            width: 2px;
+            background-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="bg-background text-gray-800 font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo & Brand -->
+                <a href="#" class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-primary-900 flex items-center justify-center text-white shadow-lg border-2 border-accent">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl md:text-2xl leading-tight text-primary-900 tracking-tight">SAHS</span>
+                        <span class="text-[10px] md:text-xs font-bold text-accent tracking-widest uppercase">Punjab Institute of Cardiology</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex space-x-8 items-center">
+                    <a href="#about" class="text-sm font-semibold text-gray-700 hover:text-accent transition-colors">About Us</a>
+                    <a href="#programs" class="text-sm font-semibold text-gray-700 hover:text-accent transition-colors">Programs</a>
+                    <a href="#admissions" class="text-sm font-semibold text-gray-700 hover:text-accent transition-colors">Admissions</a>
+                    <a href="#faculty" class="text-sm font-semibold text-gray-700 hover:text-accent transition-colors">Faculty</a>
+                    <a href="#facilities" class="text-sm font-semibold text-gray-700 hover:text-accent transition-colors">Facilities</a>
+                    <a href="#news" class="text-sm font-semibold text-gray-700 hover:text-accent transition-colors">News</a>
+                    <a href="#admissions" class="px-6 py-2.5 bg-accent text-white text-sm font-bold rounded-full hover:bg-accent-hover shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">Apply Now</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-primary-900 hover:text-accent focus:outline-none focus:text-accent transition-colors">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#about" class="block px-3 py-3 rounded-md text-base font-semibold text-gray-700 hover:bg-blue-50 hover:text-accent">About Us</a>
+                <a href="#programs" class="block px-3 py-3 rounded-md text-base font-semibold text-gray-700 hover:bg-blue-50 hover:text-accent">Programs</a>
+                <a href="#admissions" class="block px-3 py-3 rounded-md text-base font-semibold text-gray-700 hover:bg-blue-50 hover:text-accent">Admissions</a>
+                <a href="#faculty" class="block px-3 py-3 rounded-md text-base font-semibold text-gray-700 hover:bg-blue-50 hover:text-accent">Faculty</a>
+                <a href="#facilities" class="block px-3 py-3 rounded-md text-base font-semibold text-gray-700 hover:bg-blue-50 hover:text-accent">Facilities</a>
+                <a href="#news" class="block px-3 py-3 rounded-md text-base font-semibold text-gray-700 hover:bg-blue-50 hover:text-accent">News & Updates</a>
+                <a href="#admissions" class="block mt-4 px-3 py-3 text-center rounded-md text-base font-bold bg-accent text-white hover:bg-accent-hover">Apply Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image overlay -->
+        <div class="absolute inset-0 z-0 bg-primary-900">
+            <img src="https://images.unsplash.com/photo-1551076805-e18690c5e53b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Hospital and Healthcare" class="w-full h-full object-cover mix-blend-overlay opacity-50" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-900 to-transparent opacity-80"></div>
+        </div>
+        
+        <div class="relative z-10 text-center max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pb-20">
+            <div class="inline-block mb-6 relative">
+                <span class="absolute inset-0 bg-accent blur opacity-40 rounded-full"></span>
+                <span class="relative inline-block py-1.5 px-6 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold tracking-wider backdrop-blur-sm">
+                    PUNJAB INSTITUTE OF CARDIOLOGY
+                </span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-2xl">
+                School of Allied<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-red-200 to-white">Health Sciences</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-blue-100 mb-8 font-light max-w-3xl mx-auto leading-relaxed">
+                Excellence in Healthcare Education, Innovation in Clinical Practice, and Commitment to Professional Integrity.
+            </p>
+            
+            <p class="text-base md:text-lg text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed hidden sm:block">
+                The School of Allied Health Sciences at Punjab Institute of Cardiology is dedicated to producing competent, skilled, and ethically responsible healthcare professionals. We focus on high-quality academic instruction, hands-on clinical training, and evidence-based medical practice to meet the growing demands of modern healthcare systems.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <a href="#admissions" class="px-8 py-4 bg-accent text-white font-bold rounded-full hover:bg-red-800 shadow-[0_0_20px_rgba(128,0,0,0.4)] hover:shadow-[0_0_30px_rgba(128,0,0,0.6)] transition-all transform hover:-translate-y-1 text-lg w-full sm:w-auto flex items-center justify-center">
+                    Apply Now <i class="fa-solid fa-arrow-right ml-3"></i>
+                </a>
+                <a href="#programs" class="px-8 py-4 bg-white/10 text-white font-bold rounded-full border border-white/30 hover:bg-white/20 backdrop-blur-sm transition-all text-lg w-full sm:w-auto">
+                    Explore Programs
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10 hidden sm:block">
+            <a href="#about" class="text-white/70 hover:text-white transition-colors">
+                <i class="fa-solid fa-chevron-down text-3xl drop-shadow-md"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-surface relative">
+        <!-- Decorative subtle element -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary-50 rounded-bl-full opacity-50 z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div>
+                    <h2 class="text-sm font-bold text-accent tracking-widest uppercase mb-2">About Us</h2>
+                    <h3 class="text-4xl font-serif font-bold text-primary-900 mb-6 relative">
+                        About the Institution
+                        <span class="absolute -bottom-3 left-0 w-20 h-1.5 bg-accent rounded"></span>
+                    </h3>
+                    <div class="mt-8 text-lg text-gray-600 leading-relaxed space-y-6">
+                        <p>
+                            The School of Allied Health Sciences operates under the prestigious Punjab Institute of Cardiology, a leading tertiary care cardiac hospital. The school is committed to academic excellence, professional discipline, and clinical competency in allied health sciences education.
+                        </p>
+                        <p class="bg-graybg p-5 rounded-r-xl border-l-4 border-primary-900">
+                            Our academic programs are designed to integrate theoretical knowledge with practical hospital-based training. Students gain direct exposure to real clinical environments, ensuring they develop both technical expertise and professional confidence.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Mission and Vision Cards -->
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover flex flex-col sm:flex-row gap-6">
+                        <div class="flex-shrink-0 w-16 h-16 bg-primary-50 text-primary-900 rounded-2xl flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-bullseye border-2 border-primary-900 p-2 rounded-full"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-primary-900 mb-3">Mission</h4>
+                            <p class="text-gray-600 leading-relaxed">To provide high-quality education in allied health sciences through structured academic programs, advanced laboratory training, and supervised clinical exposure, ensuring graduates are competent, ethical, and patient-focused professionals.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover flex flex-col sm:flex-row gap-6">
+                        <div class="flex-shrink-0 w-16 h-16 bg-red-50 text-accent rounded-2xl flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-eye border-2 border-accent p-2 rounded-full"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-primary-900 mb-3">Vision</h4>
+                            <p class="text-gray-600 leading-relaxed">To become a center of excellence in allied health education by producing highly skilled healthcare professionals who contribute effectively to national and international healthcare systems.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-24 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-accent tracking-widest uppercase mb-2">Our Offerings</h2>
+                <h3 class="text-4xl font-serif font-bold text-primary-900 mx-auto relative inline-block">
+                    Academic Programs
+                    <span class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-20 h-1.5 bg-accent rounded"></span>
+                </h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- MLT Card -->
+                <div class="bg-surface rounded-3xl overflow-hidden shadow-xl card-hover border border-gray-100 flex flex-col relative group">
+                    <div class="h-56 bg-primary-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1579154204601-01588f18d1ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center mix-blend-overlay opacity-40 group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-900 to-transparent opacity-80 z-0"></div>
+                        <i class="fa-solid fa-microscope text-7xl text-white z-10 drop-shadow-xl group-hover:text-blue-200 transition-colors"></i>
+                        <div class="absolute bottom-4 left-6 z-10 font-bold text-primary-900 bg-white px-3 py-1 rounded shadow-sm text-sm">
+                            Program 1
+                        </div>
+                    </div>
+                    
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h4 class="text-2xl font-bold text-primary-900 mb-5 leading-tight group-hover:text-accent transition-colors">
+                            BS Medical Laboratory Technology (MLT)
+                        </h4>
+                        
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold bg-blue-50 text-primary-800 border border-blue-100">
+                                <i class="fa-regular fa-clock mr-2 text-primary-500"></i> 4 Years
+                            </span>
+                            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold bg-red-50 text-accent border border-red-100">
+                                <i class="fa-solid fa-users mr-2 text-red-500"></i> 20 Seats
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 flex-grow leading-relaxed">
+                            The BS Medical Laboratory Technology program prepares students to become skilled laboratory professionals capable of performing diagnostic tests essential for disease detection, monitoring, and treatment. The curriculum includes clinical chemistry, hematology, microbiology, histopathology, immunology, and molecular diagnostics.
+                        </p>
+                        
+                        <div class="bg-graybg p-4 rounded-xl border border-gray-100 mt-auto">
+                            <p class="text-sm text-gray-700 font-medium flex items-start">
+                                <i class="fa-solid fa-circle-check text-green-600 mt-1 mr-3 text-lg"></i> 
+                                Students receive practical training in modern laboratories within Punjab Institute of Cardiology, ensuring competence in diagnostic procedures and quality control practices.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cardiac Perfusion Card -->
+                <div class="bg-surface rounded-3xl overflow-hidden shadow-xl card-hover border border-gray-100 flex flex-col relative group">
+                    <div class="h-56 bg-accent relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551076805-e18690c5e53b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center mix-blend-overlay opacity-30 group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-accent to-transparent opacity-80 z-0"></div>
+                        <i class="fa-solid fa-heart-pulse text-7xl text-white z-10 drop-shadow-xl group-hover:text-red-200 transition-colors"></i>
+                        <div class="absolute bottom-4 left-6 z-10 font-bold text-accent bg-white px-3 py-1 rounded shadow-sm text-sm">
+                            Program 2
+                        </div>
+                    </div>
+                    
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h4 class="text-2xl font-bold text-primary-900 mb-5 leading-tight group-hover:text-accent transition-colors">
+                            BS Cardiac Perfusion
+                        </h4>
+                        
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold bg-blue-50 text-primary-800 border border-blue-100">
+                                <i class="fa-regular fa-clock mr-2 text-primary-500"></i> 4 Years
+                            </span>
+                            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold bg-red-50 text-accent border border-red-100">
+                                <i class="fa-solid fa-users mr-2 text-red-500"></i> 20 Seats
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 flex-grow leading-relaxed">
+                            The BS Cardiac Perfusion program trains students to operate heart-lung machines and assist cardiac surgeons during open-heart surgeries. The curriculum covers cardiovascular physiology, perfusion technology, extracorporeal circulation, critical care monitoring, and emergency cardiac procedures.
+                        </p>
+                        
+                        <div class="bg-graybg p-4 rounded-xl border border-gray-100 mt-auto">
+                            <p class="text-sm text-gray-700 font-medium flex items-start">
+                                <i class="fa-solid fa-circle-check text-green-600 mt-1 mr-3 text-lg"></i> 
+                                Students receive intensive clinical exposure in cardiac operation theatres, preparing them for high-responsibility roles in cardiac surgical teams.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-accent max-w-2xl mx-auto flex items-center justify-center transform hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 bg-red-50 text-accent rounded-full flex items-center justify-center mr-4 shadow-inner">
+                        <i class="fa-solid fa-users text-xl"></i>
+                    </div>
+                    <p class="text-lg font-medium text-primary-900">
+                        Total Combined Seats: <span class="font-bold text-3xl text-accent mx-2 mt-1 drop-shadow-sm">40</span> 
+                        <span class="text-gray-500 text-sm bg-gray-100 px-3 py-1 rounded-full whitespace-nowrap">(20 per program)</span>
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section id="admissions" class="py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Guidelines & Eligibility -->
+                <div>
+                    <h2 class="text-sm font-bold text-accent tracking-widest uppercase mb-2">Join Us</h2>
+                    <h3 class="text-4xl font-serif font-bold text-primary-900 mb-8 relative inline-block">
+                        Admissions
+                        <span class="absolute -bottom-3 left-0 w-20 h-1.5 bg-accent rounded"></span>
+                    </h3>
+                    
+                    <div class="bg-primary-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden mb-8">
+                        <!-- BG pattern -->
+                        <div class="absolute right-0 top-0 opacity-10 text-9xl -mt-4 -mr-4 pointer-events-none">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        
+                        <h4 class="text-2xl font-bold mb-6 flex items-center relative z-10">
+                            <i class="fa-solid fa-clipboard-user text-accent mr-4 bg-white p-2 rounded-xl text-lg"></i> 
+                            Eligibility Criteria
+                        </h4>
+                        
+                        <ul class="space-y-4 relative z-10">
+                            <li class="flex items-start bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/5">
+                                <i class="fa-solid fa-check-circle text-green-400 mt-1 mr-4 text-xl"></i>
+                                <span class="text-blue-50 font-medium">FSc (Pre-Medical) or equivalent qualification</span>
+                            </li>
+                            <li class="flex items-start bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/5">
+                                <i class="fa-solid fa-check-circle text-green-400 mt-1 mr-4 text-xl"></i>
+                                <span class="text-blue-50 font-medium">Minimum marks as per merit policy</span>
+                            </li>
+                            <li class="flex items-start bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/5">
+                                <i class="fa-solid fa-check-circle text-green-400 mt-1 mr-4 text-xl"></i>
+                                <span class="text-blue-50 font-medium">Admission strictly on merit basis</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Admission Process Timeline -->
+                <div class="pt-2 lg:pt-14">
+                    <h4 class="text-2xl font-bold text-primary-900 mb-8 border-b-2 border-gray-100 pb-4 inline-block">
+                        Admission Process
+                    </h4>
+                    
+                    <div class="relative timeline-dotted pb-2 ml-2">
+                        <!-- Step 1 -->
+                        <div class="relative pl-12 mb-8 group">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-white rounded-full border-4 border-primary-50 shadow-md flex items-center justify-center group-hover:scale-110 group-hover:border-accent group-hover:text-accent transition-all z-10">
+                                <span class="text-primary-900 font-bold group-hover:text-accent">1</span>
+                            </div>
+                            <h5 class="text-xl font-bold text-gray-900 mb-1 pt-2">Submission</h5>
+                            <p class="text-gray-600 bg-graybg p-3 rounded-lg border border-gray-100 inline-block w-full shadow-sm">Submission of online/offline application form</p>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="relative pl-12 mb-8 group">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-white rounded-full border-4 border-primary-50 shadow-md flex items-center justify-center group-hover:scale-110 group-hover:border-accent group-hover:text-accent transition-all z-10">
+                                <span class="text-primary-900 font-bold group-hover:text-accent">2</span>
+                            </div>
+                            <h5 class="text-xl font-bold text-gray-900 mb-1 pt-2">Verification</h5>
+                            <p class="text-gray-600 bg-graybg p-3 rounded-lg border border-gray-100 inline-block w-full shadow-sm">Document verification</p>
+                        </div>
+                        
+                        <!-- Step 3 -->
+                        <div class="relative pl-12 mb-8 group">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-white rounded-full border-4 border-primary-50 shadow-md flex items-center justify-center group-hover:scale-110 group-hover:border-accent group-hover:text-accent transition-all z-10">
+                                <span class="text-primary-900 font-bold group-hover:text-accent">3</span>
+                            </div>
+                            <h5 class="text-xl font-bold text-gray-900 mb-1 pt-2">Merit List</h5>
+                            <p class="text-gray-600 bg-graybg p-3 rounded-lg border border-gray-100 inline-block w-full shadow-sm">Merit list display</p>
+                        </div>
+                        
+                        <!-- Step 4 -->
+                        <div class="relative pl-12 mb-8 group">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-white rounded-full border-4 border-primary-50 shadow-md flex items-center justify-center group-hover:scale-110 group-hover:border-accent group-hover:text-accent transition-all z-10">
+                                <span class="text-primary-900 font-bold group-hover:text-accent">4</span>
+                            </div>
+                            <h5 class="text-xl font-bold text-gray-900 mb-1 pt-2">Interview</h5>
+                            <p class="text-gray-600 bg-graybg p-3 rounded-lg border border-gray-100 inline-block w-full shadow-sm">Interview (if required)</p>
+                        </div>
+                        
+                        <!-- Step 5 -->
+                        <div class="relative pl-12 group">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-accent rounded-full border-4 border-red-50 shadow-lg flex items-center justify-center group-hover:scale-110 transition-all z-10">
+                                <i class="fa-solid fa-check text-white group-hover:text-white"></i>
+                            </div>
+                            <h5 class="text-xl font-bold text-accent mb-1 pt-2">Confirmation</h5>
+                            <p class="text-gray-600 bg-graybg p-3 rounded-lg border border-gray-100 inline-block w-full shadow-sm font-medium border-l-4 overflow-hidden border-l-accent">Final admission confirmation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 bg-blue-50 border border-blue-100 rounded-xl p-5 flex items-start shadow-sm">
+                        <i class="fa-solid fa-circle-info text-primary-500 text-xl mt-0.5 mr-3 flex-shrink-0"></i>
+                        <p class="text-gray-700 font-medium text-sm">
+                            Admissions are offered once per academic year based on seat availability and merit ranking.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section (Banner style) -->
+    <section id="faculty" class="py-16 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-primary-900 rounded-3xl p-10 md:p-16 text-white relative overflow-hidden shadow-2xl">
+                <!-- Abstract blobs -->
+                <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-accent rounded-full opacity-40 blur-[80px]"></div>
+                <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-blue-500 rounded-full opacity-30 blur-[80px]"></div>
+                
+                <div class="relative z-10 flex flex-col lg:flex-row items-center gap-12">
+                    <div class="flex-1">
+                        <div class="mb-6 inline-flex items-center justify-center w-16 h-16 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 shadow-inner">
+                            <i class="fa-solid fa-user-doctor text-3xl text-blue-200"></i>
+                        </div>
+                        <h2 class="text-sm font-bold text-blue-300 tracking-widest uppercase mb-2">Expert Team</h2>
+                        <h3 class="text-4xl md:text-5xl font-serif font-bold text-white mb-8">Our Faculty</h3>
+                        
+                        <p class="text-lg text-blue-100 mb-6 leading-relaxed font-light">
+                            Our faculty members are highly qualified professionals with extensive academic and clinical experience. They are dedicated to mentoring students and maintaining high standards of education and professional conduct.
+                        </p>
+                    </div>
+                    
+                    <div class="flex-1 w-full relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-accent to-red-900 rounded-2xl transform rotate-2 opacity-50 blur-sm"></div>
+                        <div class="bg-white/10 border border-white/20 p-8 rounded-2xl backdrop-blur-md relative shadow-2xl">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-accent rounded-full flex justify-center items-center text-white mr-5 flex-shrink-0 mt-1 shadow-lg">
+                                    <i class="fa-solid fa-chalkboard-user text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white mb-3 tracking-wide">Department Heads & Specialists</h4>
+                                    <p class="text-gray-200 leading-relaxed font-light">
+                                        Each department is supervised by subject specialists with expertise in their respective fields, ensuring students receive comprehensive academic guidance and clinical supervision.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-accent tracking-widest uppercase mb-2">Campus & Resources</h2>
+                <h3 class="text-4xl font-serif font-bold text-primary-900 mx-auto relative inline-block">
+                    Our Facilities
+                    <span class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-20 h-1.5 bg-accent rounded"></span>
+                </h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Facility -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-blue-50 text-primary-900 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:bg-primary-900 group-hover:text-white transition-colors duration-500 shadow-sm group-hover:shadow-md group-hover:scale-110 transform">
+                        <i class="fa-solid fa-flask-vial"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-900 transition-colors">Modern Laboratories</h4>
+                    <p class="text-gray-600 leading-relaxed">Equipped with advanced diagnostic instruments and quality control systems for practical training.</p>
+                </div>
+                
+                <!-- Facility -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-red-100 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-red-50 text-accent rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:bg-accent group-hover:text-white transition-colors duration-500 shadow-sm group-hover:shadow-md group-hover:scale-110 transform">
+                        <i class="fa-solid fa-hospital-user"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-accent transition-colors">Clinical Training</h4>
+                    <p class="text-gray-600 leading-relaxed">Students receive structured clinical exposure at Punjab Institute of Cardiology under expert supervision.</p>
+                </div>
+                
+                <!-- Facility -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-blue-50 text-primary-900 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:bg-primary-900 group-hover:text-white transition-colors duration-500 shadow-sm group-hover:shadow-md group-hover:scale-110 transform">
+                        <i class="fa-solid fa-book-medical"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-900 transition-colors">Library & Learning Resources</h4>
+                    <p class="text-gray-600 leading-relaxed">Access to updated textbooks, reference materials, and digital academic resources.</p>
+                </div>
+                
+                <!-- Facility -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-blue-50 text-primary-900 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:bg-primary-900 group-hover:text-white transition-colors duration-500 shadow-sm group-hover:shadow-md group-hover:scale-110 transform">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-900 transition-colors">Digital Classrooms</h4>
+                    <p class="text-gray-600 leading-relaxed">Interactive teaching supported by multimedia presentations and modern teaching aids.</p>
+                </div>
+                
+                <!-- Facility (Wide) -->
+                <div class="bg-gradient-to-br from-white to-gray-50 p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group lg:col-span-2 relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-5 -mb-6 -mr-6 pointer-events-none">
+                        <i class="fa-solid fa-microscope text-9xl"></i>
+                    </div>
+                    <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center md:items-start">
+                        <div class="w-20 h-20 bg-accent text-white rounded-2xl flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transform transition-transform duration-500 flex-shrink-0">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-accent transition-colors">Research Environment</h4>
+                            <p class="text-gray-600 leading-relaxed text-lg">Encouragement of research-based learning and academic projects to promote critical thinking and innovation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Updates Section -->
+    <section id="news" class="py-24 bg-background border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-accent tracking-widest uppercase mb-2">Latest Notifications</h2>
+                <h3 class="text-4xl font-serif font-bold text-primary-900 mx-auto relative inline-block">
+                    News & Updates
+                    <span class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-20 h-1.5 bg-accent rounded"></span>
+                </h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- News Item -->
+                <div class="flex flex-col sm:flex-row bg-white rounded-xl p-6 border-l-4 border-accent shadow-sm hover:shadow-lg transition-all card-hover">
+                    <div class="mr-5 mb-4 sm:mb-0 text-accent bg-red-50 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-bullhorn text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-wider rounded">Admissions</span>
+                            <span class="text-xs text-gray-400 font-medium"><i class="fa-regular fa-clock mr-1"></i> New</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-primary-900 mb-2">Admissions Open 2026</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">Admissions for BS Medical Laboratory Technology and BS Cardiac Perfusion are now open. Interested candidates are advised to submit applications before the deadline.</p>
+                    </div>
+                </div>
+                
+                <!-- News Item -->
+                <div class="flex flex-col sm:flex-row bg-white rounded-xl p-6 border-l-4 border-primary-500 shadow-sm hover:shadow-lg transition-all card-hover">
+                    <div class="mr-5 mb-4 sm:mb-0 text-primary-500 bg-blue-50 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-list-check text-2xl"></i>
+                    </div>
+                    <div>
+                         <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 bg-primary-100 text-primary-800 text-[10px] font-bold uppercase tracking-wider rounded">Notices</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-primary-900 mb-2">Merit List Announcement</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">The provisional merit list for the current academic session has been displayed. Candidates may check their status through the official notice board.</p>
+                    </div>
+                </div>
+                
+                <!-- News Item -->
+                <div class="flex flex-col sm:flex-row bg-white rounded-xl p-6 border-l-4 border-primary-800 shadow-sm hover:shadow-lg transition-all card-hover">
+                    <div class="mr-5 mb-4 sm:mb-0 text-primary-800 bg-blue-50 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-calendar-days text-2xl"></i>
+                    </div>
+                    <div>
+                         <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase tracking-wider rounded">Academics</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-primary-900 mb-2">Academic Calendar Released</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">The academic calendar for the upcoming session has been published, including semester schedules and examination timelines.</p>
+                    </div>
+                </div>
+                
+                <!-- News Item -->
+                <div class="flex flex-col sm:flex-row bg-white rounded-xl p-6 border-l-4 border-yellow-500 shadow-sm hover:shadow-lg transition-all card-hover">
+                    <div class="mr-5 mb-4 sm:mb-0 text-yellow-600 bg-yellow-50 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-file-pen text-2xl"></i>
+                    </div>
+                    <div>
+                         <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 text-[10px] font-bold uppercase tracking-wider rounded">Exams</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-primary-900 mb-2">Examination Schedule Notice</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">Midterm and final examination schedules have been announced. Students are advised to prepare accordingly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Section -->
+    <footer id="contact" class="bg-primary-900 text-white border-t-4 border-accent relative">
+        <!-- Abstract Footer overlay -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute w-full h-full text-primary-800">
+                <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="currentColor"></path>
+                <path d="M0,100 C20,80 50,120 100,80 L100,100 L0,100 Z" fill="#0f172a"></path>
+            </svg>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+                
+                <!-- Brand Info -->
+                <div class="lg:col-span-5 pr-0 lg:pr-10">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-primary-900 shadow-lg border border-accent">
+                            <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-2xl md:text-3xl leading-tight text-white tracking-tight">SAHS</span>
+                            <span class="text-[10px] md:text-xs font-bold text-accent tracking-widest uppercase">Punjab Institute of Cardiology</span>
+                        </div>
+                    </div>
+                    <p class="text-blue-100 mb-8 leading-relaxed font-light">
+                        Committed to Academic Excellence and Clinical Competency. For further information regarding admissions, programs, or academic policies, please contact the administration office during working hours.
+                    </p>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent focus:bg-accent transition-all transform hover:-translate-y-1 shadow-md hover:shadow-xl"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent focus:bg-accent transition-all transform hover:-translate-y-1 shadow-md hover:shadow-xl"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent focus:bg-accent transition-all transform hover:-translate-y-1 shadow-md hover:shadow-xl"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xl font-bold mb-6 text-white flex items-center">
+                        <span class="border-l-4 border-accent pl-3">Quick Links</span>
+                    </h4>
+                    <ul class="space-y-4">
+                        <li><a href="#about" class="text-blue-100 hover:text-white transition-colors flex items-center group"><i class="fa-solid fa-chevron-right text-accent text-xs mr-3 group-hover:translate-x-1 transition-transform"></i> About Us</a></li>
+                        <li><a href="#programs" class="text-blue-100 hover:text-white transition-colors flex items-center group"><i class="fa-solid fa-chevron-right text-accent text-xs mr-3 group-hover:translate-x-1 transition-transform"></i> Academic Programs</a></li>
+                        <li><a href="#admissions" class="text-blue-100 hover:text-white transition-colors flex items-center group"><i class="fa-solid fa-chevron-right text-accent text-xs mr-3 group-hover:translate-x-1 transition-transform"></i> Admissions</a></li>
+                        <li><a href="#faculty" class="text-blue-100 hover:text-white transition-colors flex items-center group"><i class="fa-solid fa-chevron-right text-accent text-xs mr-3 group-hover:translate-x-1 transition-transform"></i> Our Faculty</a></li>
+                        <li><a href="#news" class="text-blue-100 hover:text-white transition-colors flex items-center group"><i class="fa-solid fa-chevron-right text-accent text-xs mr-3 group-hover:translate-x-1 transition-transform"></i> News & Announcements</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-4">
+                    <h4 class="text-xl font-bold mb-6 text-white flex items-center">
+                        <span class="border-l-4 border-accent pl-3">Contact Us</span>
+                    </h4>
+                    <ul class="space-y-6">
+                        <li class="flex items-start bg-white/5 p-4 rounded-xl border border-white/10 backdrop-blur-sm">
+                            <div class="bg-accent/20 w-10 h-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-accent text-lg"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-semibold text-sm mb-1">Address</h5>
+                                <span class="text-blue-100 text-sm leading-relaxed">Punjab Institute of Cardiology<br/>School of Allied Health Sciences</span>
+                            </div>
+                        </li>
+                        
+                        <li class="flex items-start">
+                            <div class="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-phone text-blue-200 text-sm"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-semibold text-sm mb-0.5">Phone</h5>
+                                <a href="tel:+92000000000" class="text-blue-100 hover:text-white transition-colors text-sm">+92-XXX-XXXXXXX</a>
+                            </div>
+                        </li>
+                        
+                        <li class="flex items-start">
+                            <div class="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-envelope text-blue-200 text-sm"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-semibold text-sm mb-0.5">Email</h5>
+                                <a href="mailto:info@sahs-pic.edu.pk" class="text-blue-100 hover:text-white transition-colors text-sm">info@sahs-pic.edu.pk</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="bg-black/40 py-6 text-center border-t border-white/10 relative z-10">
+            <p class="text-blue-200/70 text-sm font-light">
+                &copy; <span id="year">2026</span> School of Allied Health Sciences, Punjab Institute of Cardiology. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Script for Navigation Background Change on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/90', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white/95', 'bg-white/90');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Auto-update year just in case
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
